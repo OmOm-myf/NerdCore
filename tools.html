@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NerdCore</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/all.min.css"
+    />
+    <link rel="icon" sizes="512x512" href="pics/NerdCore.jpg" />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <img src="pics/Logo.png" alt="Logo du site" />
+        </div>
+        <nav class="nav-links" id="navLinks">
+          <i class="fas fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="methods.html">Methods</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </nav>
+        <i class="fas fa-bars menu-icon" onclick="showMenu()"></i>
+      </div>
+    </header>
+    <main class="main-content-area">
+      <section class="pomodoro-container">
+        <div class="pomodoro-card">
+          <div class="pomodoro-header">
+            <div class="clock-icon-bg">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <h2>Pomodoro Timer</h2>
+          </div>
+
+          <div class="pomodoro-content">
+            <p class="input-label">Enter time in minutes:</p>
+
+            <div class="timer-display">
+              <input
+                type="number"
+                id="minutes-input"
+                value="25"
+                min="1"
+                max="999"
+              />
+            </div>
+
+            <div class="current-timer" id="current-timer-display">25:00</div>
+
+            <div class="timer-controls">
+              <button class="btn-start" id="start-button">
+                <i class="fa-solid fa-play"></i> Start
+              </button>
+              <button class="btn-reset" id="reset-button">
+                <i class="fa-solid fa-rotate-right"></i> Reset
+              </button>
+            </div>
+
+            <div class="pomodoro-advice">
+              <p>💡 <strong>Tip:</strong></p>
+              <p>
+                Use 25 minutes for a classic Pomodoro session, then take a
+                5-minute break!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="todo-container">
+        <div class="todo-card">
+          <div class="todo-header">
+            <div class="todo-icon-bg">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h2>Goals List</h2>
+          </div>
+
+          <div class="todo-input-group">
+            <input
+              type="text"
+              id="todo-input"
+              placeholder="Add a goal (e.g., read chapter 2)"
+            />
+            <button id="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+
+          <ul id="todo-list"></ul>
+
+          <div id="empty-message" class="empty-state">
+            <p>No goals yet.</p>
+            <p>Start by adding your study goals!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-">
+        <div class="footer container">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <img src="pics/Logo.png" alt="NerdCore" />
+            </div>
+            <p>
+              Your platform to become a better student. Expert methods and
+              practical tools for success.
+            </p>
+            <div class="footer-social-links">
+              <h3>Let's stay connected</h3>
+              <a
+                href="https://www.instagram.com/omar.myf/"
+                target="_blank"
+                class="social-button"
+                ><div class="icon-square"><i class="fab fa-instagram"></i></div>
+                <span>Omar_Myf</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@omar_myf"
+                target="_blank"
+                class="social-button"
+                ><div class="icon-square"><i class="fab fa-tiktok"></i></div>
+                <span>Omar_Myf</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-line-separator"></div>
+
+      <div class="footer-bottom-info">
+        <p class="inspiration-quote">
+          "Success is not final, failure is not fatal: it is the courage to
+          continue that counts." 💪
+        </p>
+
+        <div class="legal-mention">
+          <p>© 2026 NerdCore • All rights reserved</p>
+          <p>Made with <span class="heart-icon">❤️</span> for students</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+        navLinks.classList.add("active");
+      }
+
+      function hideMenu() {
+        navLinks.classList.remove("active");
+      }
+    </script>
+    <script>
+      let countdown;
+      let timeRemaining;
+      let isPaused = true;
+      const minutesInput = document.getElementById("minutes-input");
+      const currentTimerDisplay = document.getElementById(
+        "current-timer-display",
+      );
+      const startButton = document.getElementById("start-button");
+      const resetButton = document.getElementById("reset-button");
+      const audioBell = new Audio("bell.mp3");
+
+      function displayTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainderSeconds = seconds % 60;
+        const display = `${minutes < 10 ? "0" : ""}${minutes}:${remainderSeconds < 10 ? "0" : ""}${remainderSeconds}`;
+        currentTimerDisplay.textContent = display;
+        document.title = `(${display}) Pomodoro - NerdCore`;
+      }
+
+      function timer(seconds) {
+        timeRemaining = seconds;
+        isPaused = false;
+        minutesInput.disabled = true;
+
+        clearInterval(countdown);
+        countdown = setInterval(() => {
+          timeRemaining--;
+          if (timeRemaining < 0) {
+            clearInterval(countdown);
+            audioBell.play();
+            alert("Temps écoulé ! Prenez une pause !");
+            resetTimer();
+            return;
+          }
+          displayTime(timeRemaining);
+        }, 1000);
+      }
+
+      function startTimer() {
+        if (isPaused && timeRemaining > 0) {
+          isPaused = false;
+          startButton.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+          timer(timeRemaining);
+        } else if (isPaused) {
+          const minutes = parseInt(minutesInput.value, 10);
+          if (isNaN(minutes) || minutes <= 0) {
+            alert("Veuillez entrer un nombre valide de minutes.");
+            return;
+          }
+          timeRemaining = minutes * 60;
+          startButton.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+          timer(timeRemaining);
+        } else {
+          clearInterval(countdown);
+          isPaused = true;
+          startButton.innerHTML = '<i class="fa-solid fa-play"></i> Démarrer';
+          minutesInput.disabled = false;
+        }
+      }
+
+      function resetTimer() {
+        clearInterval(countdown);
+        isPaused = true;
+        minutesInput.disabled = false;
+        minutesInput.value = 25;
+        displayTime(minutesInput.value * 60);
+        startButton.innerHTML = '<i class="fa-solid fa-play"></i> Démarrer';
+        document.title = "Timer Pomodoro - NerdCore Tools";
+      }
+
+      startButton.addEventListener("click", startTimer);
+      resetButton.addEventListener("click", resetTimer);
+
+      minutesInput.addEventListener("change", (e) => {
+        const newMinutes = parseInt(e.target.value, 10);
+        if (!isNaN(newMinutes) && newMinutes > 0) {
+          displayTime(newMinutes * 60);
+          timeRemaining = newMinutes * 60;
+        }
+      });
+
+      displayTime(minutesInput.value * 60);
+      timeRemaining = minutesInput.value * 60;
+    </script>
+    <script>
+      const todoInput = document.getElementById("todo-input");
+      const addBtn = document.getElementById("add-btn");
+      const todoList = document.getElementById("todo-list");
+      const emptyMessage = document.getElementById("empty-message");
+
+      function updateEmptyMessage() {
+        if (todoList.children.length === 0) {
+          emptyMessage.style.display = "block";
+        } else {
+          emptyMessage.style.display = "none";
+        }
+      }
+
+      function addTask() {
+        const text = todoInput.value.trim();
+        if (text === "") return;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <div class="task-content">
+                <input type="checkbox" class="task-checkbox">
+                <span class="task-text">${text}</span>
+            </div>
+            <button class="delete-btn"><i class="fa-solid fa-trash-can"></i></button>
+        `;
+
+        const checkbox = li.querySelector(".task-checkbox");
+        checkbox.addEventListener("change", () => {
+          li.classList.toggle("completed");
+        });
+
+        const deleteBtn = li.querySelector(".delete-btn");
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+          updateEmptyMessage();
+        });
+
+        todoList.appendChild(li);
+        todoInput.value = "";
+        updateEmptyMessage();
+      }
+
+      addBtn.addEventListener("click", addTask);
+
+      todoInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") addTask();
+      });
+    </script>
+  </body>
+</html>

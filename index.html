@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NerdCore</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/all.min.css"
+    />
+    <link rel="icon" sizes="512x512" href="pics/NerdCore.jpg" />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <img src="pics/Logo.png" alt="Logo du site" />
+        </div>
+        <nav class="nav-links" id="navLinks">
+          <i class="fas fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="methods.html">Methods</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </nav>
+        <i class="fas fa-bars menu-icon" onclick="showMenu()"></i>
+      </div>
+    </header>
+    <main>
+      <div class="textbox">
+        <h1>Elevate Your Academic Performance</h1>
+        <p>
+          Master your education with evidence-based learning strategies designed
+          by experts. <br />
+          Leverage our specialized productivity tools to optimize <br />
+          focus and achieve your full academic potential.
+        </p>
+        <div class="links-main">
+          <a href="methods.html">Learning methods</a>
+          <a href="tools.html">Study Tools</a>
+        </div>
+        <img src="pics/photo classe.png" alt="Photo de classe" />
+        <div class="cadre">
+          <h2>Our mission</h2>
+          <p>
+            Our mission is to give students the best methods for studying
+            effectively and to guide them toward success. <br />
+            We believe that every student can excel with the right tools and
+            techniques.
+          </p>
+        </div>
+        <div class="cadre">
+          <h2>Working more doesn't always mean learning better</h2>
+          <p>
+            Many students spend long hours studying, rereading their notes, or
+            completing exercises, yet their results do not always reflect their
+            efforts. The issue is not a lack of hard work, but the way they
+            study. Without effective learning methods, time is wasted, fatigue
+            increases, and motivation gradually fades. Learning how to learn has
+            become an essential skill today. By organizing study sessions
+            properly, focusing on understanding rather than rote memorization,
+            and using proven techniques, students can study more efficiently,
+            save time, and achieve better results without increasing their
+            workload.
+          </p>
+        </div>
+        <div class="cadre">
+          <h2>Who is NerdCore for?</h2>
+          <p>
+            NerdCore is designed for students who work hard but feel that their
+            efforts are not translating into the results they expect. Whether
+            you are in high school or higher education, if you want to study
+            more efficiently, stay organized, and truly understand what you
+            learn, NerdCore is made for you. The platform is built for those who
+            want to improve smartly, save time, and build strong foundations for
+            their academic future.
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-">
+        <div class="footer container">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <img src="pics/Logo.png" alt="NerdCore" />
+            </div>
+            <p>
+              Your platform to become a better student. Expert methods and
+              practical tools for success.
+            </p>
+            <div class="footer-social-links">
+              <h3>Let's stay connected</h3>
+              <a
+                href="https://www.instagram.com/omar.myf/"
+                target="_blank"
+                class="social-button"
+                ><div class="icon-square"><i class="fab fa-instagram"></i></div>
+                <span>Omar_Myf</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@omar_myf"
+                target="_blank"
+                class="social-button"
+                ><div class="icon-square"><i class="fab fa-tiktok"></i></div>
+                <span>Omar_Myf</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-line-separator"></div>
+
+      <div class="footer-bottom-info">
+        <p class="inspiration-quote">
+          "Success is not final, failure is not fatal: it is the courage to
+          continue that counts." 💪
+        </p>
+
+        <div class="legal-mention">
+          <p>© 2026 NerdCore • All rights reserved</p>
+          <p>Made with <span class="heart-icon">❤️</span> for students</p>
+        </div>
+      </div>
+    </footer>
+    <!--Java script Menu-->
+    <script>
+      const navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+        navLinks.classList.add("active");
+      }
+
+      function hideMenu() {
+        navLinks.classList.remove("active");
+      }
+    </script>
+  </body>
+</html>
